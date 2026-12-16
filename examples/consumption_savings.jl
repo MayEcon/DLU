@@ -25,7 +25,9 @@
 #     julia --project=examples examples/consumption_savings.jl          # CPU
 #     julia --project=examples examples/consumption_savings.jl --gpu    # CUDA (add CUDA to the env first)
 
-using DLU, SparseArrays, LinearAlgebra, Printf
+using DLU, SparseArrays, LinearAlgebra
+
+fmt(x, d=4) = lpad(string(round(x; digits=d)), 9)     # simple fixed-width number
 
 const USE_GPU = "--gpu" in ARGS
 USE_GPU && @eval using CUDA
@@ -130,8 +132,9 @@ for s in solvers
     solve_household(p; solver=s)                          # compile
     t = @elapsed res = solve_household(p; solver=s)
     results[s] = res
-    @printf("%-13s %s: %2d policy iterations, %7d inner iterations, %.3f s (dominance ratio %.5f)\n",
-            s, USE_GPU ? "GPU" : "CPU", res.outer, res.inner, t, res.ratio)
+    println(rpad(string(s), 13), USE_GPU ? " GPU: " : " CPU: ", res.outer, " policy iterations, ",
+            res.inner, " inner iterations, ", round(t; digits=3), " s (dominance ratio ",
+            round(res.ratio; digits=5), ")")
 end
 
 res = results[:jacobi]
@@ -142,20 +145,20 @@ V, c, a = Array(res.V), Array(res.pol.c), res.a
 Mstat = cpu(assemble((.-res.pol.sf, .-res.pol.sb, -1.0), res.B; shift=p.ρ))
 Vdirect = SparseMatrixCSC(Mstat) \ Array(res.pol.u)
 err = maximum(abs.(V .- Vdirect)) / maximum(abs.(Vdirect))
-@printf("relative difference to a direct sparse solve: %.2e\n", err)
+println("relative difference to a direct sparse solve: ", err)
 @assert err < 1e-5
 if haskey(results, :gauss_seidel)
     errgs = maximum(abs.(Array(results[:gauss_seidel].V) .- V)) / maximum(abs.(V))
-    @printf("Jacobi vs Gauss-Seidel solution: %.2e\n", errgs)
+    println("Jacobi vs Gauss-Seidel solution: ", errgs)
     @assert errgs < 1e-5
 end
 
 # Policy functions
 na = p.na
 s = vcat(p.z[1] .+ p.r .* a, p.z[2] .+ p.r .* a) .- c
-println("\n      a     c(a, z₁)  s(a, z₁)   c(a, z₂)  s(a, z₂)")
+println("\n        a  c(a, z₁)  s(a, z₁)   c(a, z₂)  s(a, z₂)")
 for i in round.(Int, range(1, na; length=8))
-    @printf("%8.3f  %8.4f  %8.4f   %8.4f  %8.4f\n", a[i], c[i], s[i], c[na+i], s[na+i])
+    println(fmt(a[i], 3), fmt(c[i]), fmt(s[i]), "  ", fmt(c[na+i]), fmt(s[na+i]))
 end
 # Economics sanity checks: low-income households at the borrowing limit cannot
 # dissave, consumption rises with wealth and with income.

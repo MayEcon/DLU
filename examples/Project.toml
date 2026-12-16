@@ -1,7 +1,6 @@
 [deps]
 DLU = "003e849b-2e5e-46e9-be66-f3c927e93231"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
-Printf = "de0858da-6303-5e67-8744-51eddd5cf6be"
 SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 StaticSparse = "aa26ef6d-15b9-4b58-be48-f7b73924a3eb"
 
