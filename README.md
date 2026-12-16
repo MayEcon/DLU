@@ -72,6 +72,24 @@ for iter in 1:maxit
 end
 ```
 
+## Example: consumption-savings problem
+
+[`examples/consumption_savings.jl`](examples/consumption_savings.jl) solves the
+continuous-time income-fluctuation problem (CRRA utility, two income states, a
+borrowing limit) by implicit upwind policy iteration, in the style of Achdou,
+Han, Lasry, Lions & Moll. The difference operators and the income switching
+matrix form a `DLUBatch`; each iteration re-assembles the system in place and
+solves it with Jacobi or Gauss-Seidel, and the result is checked against a
+direct sparse solve.
+
+```
+julia --project=examples -e 'using Pkg; Pkg.instantiate()'
+julia --project=examples examples/consumption_savings.jl          # CPU
+julia --project=examples examples/consumption_savings.jl --gpu    # GPU (add CUDA to examples/ first)
+```
+
+CI runs the CPU version.
+
 ## API
 
 | | |
