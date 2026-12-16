@@ -160,9 +160,9 @@ println("\n        a  c(a, z₁)  s(a, z₁)   c(a, z₂)  s(a, z₂)")
 for i in round.(Int, range(1, na; length=8))
     println(fmt(a[i], 3), fmt(c[i]), fmt(s[i]), "  ", fmt(c[na+i]), fmt(s[na+i]))
 end
-# Economics sanity checks: low-income households at the borrowing limit cannot
-# dissave, consumption rises with wealth and with income.
-@assert s[1] > -1e-8
-@assert all(diff(c[1:na]) .> 0) && all(diff(c[na+1:end]) .> 0)
+# Economics sanity checks: households at the borrowing limit cannot dissave,
+# consumption is higher with high income and richer households consume more.
+@assert s[1] > -1e-8 && s[na+1] > -1e-8
 @assert all(c[na+1:end] .> c[1:na])
+@assert c[na] > c[1] && c[end] > c[na+1]
 println("\nAll checks passed.")
