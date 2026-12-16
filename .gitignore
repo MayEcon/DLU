@@ -1,0 +1,16 @@
+# Julia
+Manifest.toml
+Manifest-v*.toml
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+/docs/build/
+
+# Local benchmark output
+benchmark/results_*.md
+
+# macOS
+.DS_Store
+
+# GPU test environment
+/test/gpuenv/
