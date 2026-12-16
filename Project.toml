@@ -1,0 +1,29 @@
+name = "DLU"
+uuid = "003e849b-2e5e-46e9-be66-f3c927e93231"
+authors = ["Thomas May"]
+version = "0.1.0"
+
+[deps]
+Adapt = "79e6a3ab-5dfb-504d-930d-738a2a938a0e"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+StaticSparse = "aa26ef6d-15b9-4b58-be48-f7b73924a3eb"
+
+# StaticSparse is not registered; Pkg (Julia >= 1.11) installs it from here.
+# Switch rev to "main" once the batched-values branch is merged.
+[sources]
+StaticSparse = {url = "https://github.com/MayEcon/StaticSparse", rev = "batched-values"}
+
+[compat]
+Adapt = "3, 4"
+LinearAlgebra = "1"
+SparseArrays = "1"
+StaticSparse = "0.1"
+julia = "1.11"
+
+[extras]
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test", "Random"]
