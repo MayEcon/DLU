@@ -10,7 +10,7 @@ struct SolveInfo{T}
     change::T
     residual::T
 end
-SolveInfo(converged::Bool, iterations::Integer, change::Real, residual::Real) =
+_solveinfo(converged, iterations, change, residual) =
     SolveInfo(converged, Int(iterations), promote(float(change), float(residual))...)
 
 function Base.show(io::IO, s::SolveInfo)
@@ -91,7 +91,7 @@ function jacobi!(x::AbstractVector, A::DLUMatrix, b::AbstractVector;
     end
     xk === x || copyto!(x, xk)
     res = norm(residual!(r, A, x, b), Inf)
-    return x, SolveInfo(converged, it, Δ, res)
+    return x, _solveinfo(converged, it, Δ, res)
 end
 
 """
@@ -148,7 +148,7 @@ function sor!(x::AbstractVector, A::DLUMatrix, b::AbstractVector;
         end
     end
     res = norm(residual!(r, A, x, b), Inf)
-    return x, SolveInfo(converged, it, Δ, res)
+    return x, _solveinfo(converged, it, Δ, res)
 end
 
 """
