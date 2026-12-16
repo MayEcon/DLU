@@ -28,4 +28,9 @@ jobs:
       - uses: julia-actions/cache@v2
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
+      - name: Run consumption-savings example
+        if: matrix.os == 'ubuntu-latest' && matrix.version == '1'
+        run: |
+          julia --project=examples -e 'using Pkg; Pkg.instantiate()'
+          julia --project=examples examples/consumption_savings.jl
 # GPU tests (test/gpu.jl) need an NVIDIA runner and are not run here.
