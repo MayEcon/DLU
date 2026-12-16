@@ -10,9 +10,8 @@ SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 StaticSparse = "aa26ef6d-15b9-4b58-be48-f7b73924a3eb"
 
 # StaticSparse is not registered; Pkg (Julia >= 1.11) installs it from here.
-# Switch rev to "main" once the batched-values branch is merged.
 [sources]
-StaticSparse = {url = "https://github.com/MayEcon/StaticSparse", rev = "batched-values"}
+StaticSparse = {url = "https://github.com/MayEcon/StaticSparse", rev = "main"}
 
 [compat]
 Adapt = "3, 4"

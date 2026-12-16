@@ -21,7 +21,7 @@ difference operators scaled row-wise by policy-dependent coefficients.
 Neither package is registered. In the environment where you use DLU:
 
 ```julia
-] add https://github.com/MayEcon/StaticSparse#batched-values
+] add https://github.com/MayEcon/StaticSparse
 ] add https://github.com/MayEcon/DLU
 ```
 
@@ -130,6 +130,6 @@ julia --project=. -e 'using Pkg; Pkg.test()'
 GPU tests need an NVIDIA GPU:
 
 ```
-julia --project=test/gpuenv -e 'using Pkg; Pkg.add(url="https://github.com/MayEcon/StaticSparse", rev="batched-values"); Pkg.develop(path="."); Pkg.add("CUDA")'
+julia --project=test/gpuenv -e 'using Pkg; Pkg.add(url="https://github.com/MayEcon/StaticSparse"); Pkg.develop(path="."); Pkg.add("CUDA")'
 julia --project=test/gpuenv test/gpu.jl
 ```
