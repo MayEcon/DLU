@@ -179,10 +179,12 @@ end
     @test sprint(show, info) isa String
 
     x2, info2 = jacobi(M, p.u; tol=1e-12, ω=0.8)
-    @test info2.converged && x2 ≈ xstar rtol = 1e-8
+    @test info2.converged
+    @test x2 ≈ xstar rtol = 1e-8
 
     x3, info3 = jacobi(M, p.u; tol=1e-12, checkevery=7)
-    @test info3.converged && x3 ≈ xstar rtol = 1e-8
+    @test info3.converged
+    @test x3 ≈ xstar rtol = 1e-8
 
     for dir in (:forward, :backward, :symmetric)
         z, inf = gauss_seidel!(zeros(60), M, p.u; tol=1e-12, direction=dir)
@@ -192,7 +194,8 @@ end
     end
     for ω in (0.7, 1.3)
         z, inf = sor!(zeros(60), M, p.u; ω=ω, tol=1e-12)
-        @test inf.converged && z ≈ xstar rtol = 1e-8
+        @test inf.converged
+        @test z ≈ xstar rtol = 1e-8
     end
     @test_throws ArgumentError sor!(zeros(60), M, p.u; ω=2.5)
     @test_throws ArgumentError sor!(zeros(60), M, p.u; direction=:sideways)
